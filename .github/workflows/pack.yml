@@ -1,0 +1,17 @@
+name: pack
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 pack.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add smash-*.js
+          git commit -m "Add engine files"
+          git tag v1
+          git push origin HEAD v1
